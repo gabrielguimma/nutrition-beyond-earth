@@ -39,7 +39,7 @@ Claude (Anthropic) assisted with programming the app's application development a
 All references (NASA standards, NASA technical reports, USDA, TACO, analog studies) are listed with links in the app's **About → References** page.
 
 ## Team
-Three nutrition undergraduates from Brazil; one also holds a Physical Education degree and studies systems analysis and development.
+Three Nutrition undergraduates from Brazil, bringing together complementary backgrounds in Physical Education, Systems Analysis and Development, and Information Technology Management.
 
 ## License
 This project is licensed under the MIT License.
