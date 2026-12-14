@@ -20,6 +20,27 @@ NASA Space Apps Challenge 2026 · Challenge: *Create Health Monitoring Software 
 - **Food Stores:** ship-wide inventory that counts itself down from the check-ins, with days of supply and resupply planning.
 - **Checked against NASA flight data:** the rules are compared with published ISS results (Zwart et al. 2014; Smith et al. 2012).
 
+## Technology Stack
+
+### Core Technologies
+- HTML5
+- CSS3
+- JavaScript
+
+### Libraries & APIs
+- Three.js
+- NASA DONKI API
+- USDA FoodData Central API
+
+### Data Management
+- Browser LocalStorage
+- CSV and JSON data export
+
+### Development Tools
+- Git and GitHub
+- Figma
+- Claude (Anthropic) — AI-assisted development and code debugging
+
 ## How to try it
 1. Open the live link (or download `index.html` and open it in any browser — it also works offline).
 2. Press **Space** (or tap) on the launch screen.
@@ -28,12 +49,12 @@ NASA Space Apps Challenge 2026 · Challenge: *Create Health Monitoring Software 
 
 Data stays in your browser (localStorage). The PINs are a privacy screen for the demo, not real security.
 
-## Tech
+## Architecture
 One HTML file (`index.html`) with the CSS and JavaScript written inside it: no server and no build step. That is why GitHub lists the repository as 100% HTML. SVG charts drawn in code; Three.js (r128, CDN) for the 3D body hologram; NASA DONKI API for space weather (cached sample when offline).
 
 ## Use of AI
 Health logic uses no AI: every score and signal follows rules stored in `NBE_CONFIG`, each with its source.
-Claude (Anthropic) assisted with programming the app's application development and with automated tests of the screens and calculations; ChatGPT (OpenAI) helped organize information and review texts; Figma was used for the screen design. The NBE logo is AI-generated. The demo video's narration is an AI-generated voice (ElevenLabs), from a script written by the team.
+Claude (Anthropic) assisted with application development and code debugging; ChatGPT (OpenAI) helped organize information and review texts; Figma was used for the screen design. The NBE logo was developed through a combination of human design decisions and AI-assisted visual creation. The demo video's narration is an AI-generated voice (ElevenLabs), from a script written by the team.
 
 ## Sources
 All references (NASA standards, NASA technical reports, USDA, TACO, analog studies) are listed with links in the app's **About → References** page.
@@ -52,3 +73,5 @@ See the [LICENSE](LICENSE) file for details.
 ## Authorship and license
 Team NBE — Gabriel Guimarães, Daniel Marcos, Lucas Pires.
 © 2026 Team NBE. All rights reserved. See `LICENSE` — do not copy or redistribute without permission.
+
+
