@@ -40,6 +40,7 @@ NASA Space Apps Challenge 2026 · Challenge: *Create Health Monitoring Software 
 - Git and GitHub
 - Figma
 - Claude (Anthropic) — AI-assisted development and code debugging
+- Visual Studio Code
 
 ## How to try it
 1. Open the live link (or download `index.html` and open it in any browser — it also works offline).
