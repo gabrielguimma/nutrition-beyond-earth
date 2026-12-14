@@ -42,7 +42,8 @@ All references (NASA standards, NASA technical reports, USDA, TACO, analog studi
 Three nutrition undergraduates from Brazil; one also holds a Physical Education degree and studies systems analysis and development.
 
 ## License
-MIT — see `LICENSE`. Third-party data and references keep their own terms.
+This project is licensed under the MIT License.
+See the (LICENSE) file for details.
 
 ## Two builds
 - `index.html` — readable source (use this to study or edit the code).
