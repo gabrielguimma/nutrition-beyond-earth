@@ -33,7 +33,7 @@ One HTML file (`index.html`) with the CSS and JavaScript written inside it: no s
 
 ## Use of AI
 Health logic uses no AI: every score and signal follows rules stored in `NBE_CONFIG`, each with its source.
-Claude (Anthropic) assisted with programming the app's backend and with automated tests of the screens and calculations; ChatGPT (OpenAI) helped organize information and review texts; Figma was used for the screen design. The NBE logo is AI-generated. The demo video's narration is an AI-generated voice (ElevenLabs), from a script written by the team.
+Claude (Anthropic) assisted with programming the app's application development and with automated tests of the screens and calculations; ChatGPT (OpenAI) helped organize information and review texts; Figma was used for the screen design. The NBE logo is AI-generated. The demo video's narration is an AI-generated voice (ElevenLabs), from a script written by the team.
 
 ## Sources
 All references (NASA standards, NASA technical reports, USDA, TACO, analog studies) are listed with links in the app's **About → References** page.
