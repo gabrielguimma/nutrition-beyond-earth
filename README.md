@@ -1,6 +1,6 @@
 # NBE — Nutrition Beyond Earth
 <p align="center">
-  <img src="assets/nbe-logo.gif" alt="NBE — Nutrition Beyond Earth" width="260">
+  <img src="assets/nbe-logo.gif" alt="NBE — Nutrition Beyond Earth" width="760">
 </p>
 
 Health monitoring for astronauts, built from nutrition outward.
