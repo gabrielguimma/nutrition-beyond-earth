@@ -31,6 +31,12 @@ Dashboard
   <img src="assets/screenshots/01-dashboard.png" alt="NBE Dashboard" width="100%">
 </p>
 
+Profile Panel
+
+<p align="center">
+  <img src="assets/screenshots/nbe-profile-panel.gif" alt="NBE Profile Panel" width="100%">
+</p>
+
 Risk Radar
 
 <p align="center">
