@@ -23,6 +23,48 @@ NASA Space Apps Challenge 2026 · Challenge: *Create Health Monitoring Software 
 - **Food Stores:** ship-wide inventory that counts itself down from the check-ins, with days of supply and resupply planning.
 - **Checked against NASA flight data:** the rules are compared with published ISS results (Zwart et al. 2014; Smith et al. 2012).
 
+## Screenshots
+
+Dashboard
+
+<p align="center">
+  <img src="assets/screenshots/01-dashboard.png" alt="NBE Dashboard" width="100%">
+</p>
+
+Risk Radar
+
+<p align="center">
+  <img src="assets/screenshots/02-risk-radar.png" alt="NBE Risk Radar" width="100%">
+</p>
+
+Daily Check-in
+
+<p align="center">
+  <img src="assets/screenshots/03-check-in.png" alt="NBE Daily Check-in" width="100%">
+</p>
+
+Act Now
+
+<p align="center">   <img src="assets/screenshots/04-act-now.png" alt="NBE Act Now" width="100%"> </p>
+
+Ground Link
+
+<p align="center">
+  <img src="assets/screenshots/05-ground-link.png" alt="NBE Ground Link" width="100%">
+</p>
+
+Ground Control
+
+<p align="center">
+  <img src="assets/screenshots/06-ground-control.png" alt="NBE Ground Control" width="100%">
+</p>
+
+Food Stores
+
+<p align="center">
+  <img src="assets/screenshots/07-food-stores.png" alt="NBE Food Stores" width="100%">
+</p>
+
 ## Technology Stack
 
 ### Core Technologies
