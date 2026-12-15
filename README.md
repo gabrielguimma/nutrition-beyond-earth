@@ -6,7 +6,7 @@ NASA Space Apps Challenge 2026 · Challenge: *Create Health Monitoring Software 
 > DEMO — test build with sample data only. Not a medical device and not an official NASA product.
 > NBE supports, not replaces, the flight surgeon.
 
-**Team NBE:** Gabriel Guimarães · Daniel Marcos · Lucas Silva Pires
+**Team NBE:** Gabriel Guimarães · Daniel Marcos · Lucas Pires
 
 **Demo video (30 s):** (https://youtu.be/nSZbeIifT_A)
 
