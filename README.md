@@ -1,4 +1,7 @@
 # NBE — Nutrition Beyond Earth
+<p align="center">
+  <img src="assets/nbe-logo.gif" alt="NBE — Nutrition Beyond Earth" width="260">
+</p>
 
 Health monitoring for astronauts, built from nutrition outward.
 NASA Space Apps Challenge 2026 · Challenge: *Create Health Monitoring Software for Astronauts on Space Missions* · Team NBE.
