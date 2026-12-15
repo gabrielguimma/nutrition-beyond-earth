@@ -119,8 +119,10 @@ This project is licensed under the MIT License.
 See the [LICENSE](LICENSE) file for details.
 
 ## Two builds
-- `index.html` — readable source (use this to study or edit the code).
-- `index-protected.html` — same app with the JavaScript packed so it is not readable in "View Source"; rename it to `index.html` on GitHub Pages if you prefer to publish the packed build. Note: any browser app can still be recovered by a determined user — packing only discourages casual copying, it is not true encryption.
+- `index.html` — Readable source code, intended for studying, reviewing, and editing the application.
+- `index-protected.html` — The same application with its JavaScript packed to make the source less readable through View Source. If you prefer to publish the protected build using GitHub Pages, rename this file to `index.html`.
+
+**Note:** No browser-based application can be fully protected against code recovery. Packing only discourages casual copying; it does not provide true encryption or prevent determined users from accessing the code.
 
 ## Authorship and license
 Team NBE — Gabriel Guimarães, Daniel Marcos, Lucas Pires.
