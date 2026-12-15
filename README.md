@@ -34,7 +34,7 @@ Dashboard
 Profile Panel
 
 <p align="center">
-  <img src="assets/screenshots/nbe-profile-panel.gif" alt="NBE Profile Panel" width="100%">
+  <img src="assets/screenshots/nbe-profile-panel.gif" alt="NBE Profile Panel" width="70%">
 </p>
 
 Risk Radar
