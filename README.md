@@ -105,8 +105,14 @@ Data stays in your browser (localStorage). The PINs are a privacy screen for the
 One HTML file (`index.html`) with the CSS and JavaScript written inside it: no server and no build step. That is why GitHub lists the repository as 100% HTML. SVG charts drawn in code; Three.js (r128, CDN) for the 3D body hologram; NASA DONKI API for space weather (cached sample when offline).
 
 ## Use of AI
-Health logic uses no AI: every score and signal follows rules stored in `NBE_CONFIG`, each with its source.
-Claude (Anthropic) assisted with application development and code debugging; ChatGPT (OpenAI) helped organize information and review texts; Figma was used for the screen design. The NBE logo was developed through a combination of human design decisions and AI-assisted visual creation. The demo video's narration is an AI-generated voice (ElevenLabs), from a script written by the team.
+
+The app calculates health scores and risk signals using the rules in `NBE_CONFIG`. Each rule lists its source. AI does not determine the scores or signals.
+
+- **Claude (Anthropic)** assisted with application development and debugging.
+- **ChatGPT (OpenAI)** helped organize information and review the text.
+- **Codex (OpenAI)** helped revise this README and align its licensing notice with the [MIT license](LICENSE).
+
+The team designed the screens in Figma and used AI to help create the NBE logo. ElevenLabs generated the demo narration from a script written by the team.
 
 ## Sources
 All references (NASA standards, NASA technical reports, USDA, TACO, analog studies) are listed with links in the app's **About → References** page.
