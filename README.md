@@ -123,7 +123,10 @@ All references (NASA standards, NASA technical reports, USDA, TACO, analog studi
 
 Three Nutrition undergraduates from Brazil, bringing together complementary backgrounds in Physical Education, Systems Analysis and Development, and Information Technology Management.
 
-**Co-author** · Claude (Anthropic)
+**Co-authors**
+
+- Claude (Anthropic)
+- Codex (OpenAI)
 
 ## Two builds
 
