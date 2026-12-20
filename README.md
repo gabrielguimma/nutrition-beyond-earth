@@ -114,10 +114,6 @@ All references (NASA standards, NASA technical reports, USDA, TACO, analog studi
 ## Team
 Three Nutrition undergraduates from Brazil, bringing together complementary backgrounds in Physical Education, Systems Analysis and Development, and Information Technology Management.
 
-## License
-This project is licensed under the MIT License.
-See the [LICENSE](LICENSE) file for details.
-
 ## Two builds
 - `index.html` — Readable source code, intended for studying, reviewing, and editing the application.
 - `index-protected.html` — The same application with its JavaScript packed to make the source less readable through View Source. If you prefer to publish the protected build using GitHub Pages, rename this file to `index.html`.
@@ -125,7 +121,7 @@ See the [LICENSE](LICENSE) file for details.
 **Note:** No browser-based application can be fully protected against code recovery. Packing only discourages casual copying; it does not provide true encryption or prevent determined users from accessing the code.
 
 ## Authorship and license
-Team NBE — Gabriel Guimarães, Daniel Marcos, Lucas Pires.
-© 2026 Team NBE. All rights reserved. See `LICENSE` — do not copy or redistribute without permission.
 
+© 2026 Gabriel Guimarães Lopes Cerqueira Santos, Daniel Marcos Morais de Souza Pinto, and Lucas Silva Pires.
 
+Nutrition Beyond Earth is distributed under the [MIT License](LICENSE).
