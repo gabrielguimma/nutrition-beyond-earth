@@ -320,9 +320,13 @@ WORLD WIDE WEB CONSORTIUM. **Understanding success criterion 2.5.5**: target siz
 
 ## Team
 
-- **Gabriel Guimarães** is studying Nutrition and Information Technology Management (GTI).
-- **Lucas Pires** is studying Nutrition.
-- **Daniel Marcos** holds a degree in Physical Education and is studying Nutrition and Systems Analysis and Development (ADS).
+Gabriel and Daniel worked together on both the front end and the application logic. In this prototype, both run in the browser.
+
+| Team member | Academic background | Contributions |
+| --- | --- | --- |
+| **Gabriel Guimarães** | Studying Nutrition and Information Technology Management (GTI) | Focused on front-end development, scientific reference curation, data organization and local storage, and integration with the NASA DONKI API. |
+| **Lucas Pires** | Studying Nutrition | Helped audit and test the application. |
+| **Daniel Marcos** | Holds a degree in Physical Education and is studying Nutrition and Systems Analysis and Development (ADS) | Focused on the application logic and data processing, and also helped build the user interface. |
 
 ## Authorship and license
 
