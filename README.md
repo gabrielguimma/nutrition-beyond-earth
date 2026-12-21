@@ -324,9 +324,9 @@ Gabriel and Daniel worked together on both the front end and the application log
 
 | Team member | Academic background | Contributions |
 | --- | --- | --- |
-| **Gabriel Guimarães** | Studying Nutrition and Information Technology Management (GTI) | Focused on front-end development, scientific reference curation, data organization and local storage, and integration with the NASA DONKI API. |
+| **Gabriel Guimarães** | Studying Nutrition and Information Technology Management (GTI) | Focused on front-end development, scientific reference curation, data organization and local storage, and integration with the NASA DONKI API. Also contributed to specific parts of the application logic. |
 | **Lucas Pires** | Studying Nutrition | Helped audit and test the application. |
-| **Daniel Marcos** | Holds a degree in Physical Education and is studying Nutrition and Systems Analysis and Development (ADS) | Focused on the application logic and data processing, and also helped build the user interface. |
+| **Daniel Marcos** | Holds a degree in Physical Education and is studying Nutrition and Systems Analysis and Development (ADS) | Focused on application logic and data processing. Also helped develop and audit the front end. |
 
 ## Authorship and license
 
