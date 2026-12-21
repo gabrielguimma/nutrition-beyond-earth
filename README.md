@@ -63,7 +63,7 @@ The ground team can review the crew together, inspect signals for each person an
 
 The project submission describes the eight-component weighted average. The chart reproduces the **sample Day 41 record** using the application’s default settings. It shows simulated data, separate from the published ISS observations discussed below.
 
-### From a check-in to 82
+### From a check-in to 82/100
 
 1. **Set the targets.** The [profile and activity calculation](app.js#L503-L511) gives Alex 3,038 kcal, 93.6 g protein, 1,000 mg calcium and 2,500 mL fluid for this sample day.
 2. **Score each component** from 0 to 100. Divide each active weight by the sum of active weights. With eight equal weights, a perfect component contributes 12.5 points.
@@ -97,7 +97,8 @@ The inputs below come from the initial **Dr. Alex Vance → Day 41** record. Rat
 
 </details>
 
-### From a signal to an action
+<details>
+<summary><strong>From a signal to an action</strong></summary>
 
 | Stage | What the application does |
 | --- | --- |
@@ -105,11 +106,10 @@ The inputs below come from the initial **Dr. Alex Vance → Day 41** record. Rat
 | [Mind](app.js#L577-L590) | Checks mood, sleep, appetite, fatigue and menu fatigue, including limited food variety when relevant. One flag means **Watch**. Two or more mean **Act**. |
 | [Act Now](app.js#L2129) | Groups suggestions by signal and checks supply constraints. In Alex’s case, it offers a choice from the crew’s available foods. |
 
-[Component rules](app.js#L512-L543) · [Weighted mean](app.js#L544-L550) · [Food inventory model](app.js#L931) · [Scientific references](#references)
+</details>
 
-The score, weights, cutoffs and alert logic are Team NBE’s prototype design choices. The cited studies provide context for individual measures. They do not validate the combined score or establish it as a NASA standard.
-
-### How the team checked the rules
+<details>
+<summary><strong>How the team checked the rules</strong></summary>
 
 The team compared scenarios from the literature with the behavior of the prototype. These checks test whether a rule responds in the intended direction. They cannot establish how accurately it predicts an individual astronaut’s outcome.
 
@@ -117,6 +117,12 @@ The team compared scenarios from the literature with the behavior of the prototy
 | --- | --- | --- |
 | [Zwart et al. (2014)](https://pubmed.ncbi.nlm.nih.gov/25197887/) examined energy intake and body mass in 25 ISS crew members. | [Body Mass](app.js#L566-L573) averages the daily energy balance over available records in the last seven days. Sustained intake at 80% of target corresponds to the default 20% deficit threshold for **Act**. | The signal tracks intake relative to a target. It does not estimate kilograms lost. |
 | [Smith et al. (2012)](https://pubmed.ncbi.nlm.nih.gov/22549960/) studied bone outcomes alongside resistance exercise and nutrition. | [Bone](app.js#L558-L566) checks resistance work and the calcium, vitamin D and protein entries. A missed session plus a nutrient flag triggers **Act**. Either alone triggers **Watch**. | The dashboard has no bone density measurement. |
+
+</details>
+
+[Component rules](app.js#L512-L543) · [Weighted mean](app.js#L544-L550) · [Food inventory model](app.js#L931) · [Scientific references](#references)
+
+The score, weights, cutoffs and alert logic are Team NBE’s prototype design choices. The cited studies provide context for individual measures. They do not validate the combined score or establish it as a NASA standard.
 
 ## Reproducibility and limitations
 
@@ -231,7 +237,8 @@ Expand a group for individual animations. The still images open separately for c
 
 Sources from the Astrofeed submission and **About → References**, grouped by subject in ABNT style. The team used the mission literature to select measures, food databases to estimate nutrients and design references to build the interface. Article entries include DOIs and link to PubMed or the publisher. NASA report links open technical records or full texts.
 
-### Mission requirements and operations
+<details>
+<summary><strong>Mission requirements and operations</strong></summary>
 
 FLYNN-EVANS, Erin. **Human performance and fatigue**. [S. l.]: NASA, 2023. Disponível em: <https://ntrs.nasa.gov/api/citations/20230009813/downloads/2023-07-18%20Flynn-Evans%20SWS.pdf>. Acesso em: 21 dez. 2026.
 
@@ -243,7 +250,10 @@ NATIONAL AERONAUTICS AND SPACE ADMINISTRATION. **NASA spaceflight human system s
 
 SMITH, Scott M.; ZWART, Sara Rathman. **Nutritional requirements for exploration missions up to 365 days**. Rev. 1. Houston: NASA Johnson Space Center, 2020. JSC-67378. Disponível em: <https://ntrs.nasa.gov/api/citations/20205008306/downloads/JSC67378%20Expl%20Nutr%20Reqs%20042020.pdf>. Acesso em: 21 dez. 2026.
 
-### NASA standards and technical briefs
+</details>
+
+<details>
+<summary><strong>NASA standards and technical briefs</strong></summary>
 
 NATIONAL AERONAUTICS AND SPACE ADMINISTRATION. **7.0 Habitability functions**. In: NASA. **NASA-STD-3001**. Washington, DC: NASA, 2026. v. 2, seção 7. Disponível em: <https://www.nasa.gov/reference/7-0-habit-ability-functions-vol-2/>. Acesso em: 21 dez. 2026.
 
@@ -251,7 +261,10 @@ NATIONAL AERONAUTICS AND SPACE ADMINISTRATION. **Design for ionizing radiation p
 
 NATIONAL AERONAUTICS AND SPACE ADMINISTRATION. **Food and nutrition**. Rev. E. Washington, DC: NASA, 2025. OCHMO-TB-013. Disponível em: <https://www.nasa.gov/wp-content/uploads/2023/12/ochmo-tb-013-food-and-nutrition.pdf>. Acesso em: 21 dez. 2026.
 
-### Spaceflight research and flight data
+</details>
+
+<details>
+<summary><strong>Spaceflight research and flight data</strong></summary>
 
 BARGER, Laura K. et al. Prevalence of sleep deficiency and use of hypnotic drugs in astronauts before, during, and after spaceflight: an observational study. **The Lancet Neurology**, [S. l.], v. 13, n. 9, p. 904–912, 2014. DOI: 10.1016/S1474-4422(14)70122-X. Disponível em: <https://pubmed.ncbi.nlm.nih.gov/25127232/>. Acesso em: 21 dez. 2026.
 
@@ -271,7 +284,10 @@ SPECTOR, Elisabeth et al. **Bisphosphonate as a countermeasure to space flight-i
 
 ZWART, Sara R. et al. Body mass changes during long-duration spaceflight. **Aviation, Space, and Environmental Medicine**, [S. l.], v. 85, n. 9, p. 897–904, 2014. DOI: 10.3357/ASEM.3979.2014. Disponível em: <https://pubmed.ncbi.nlm.nih.gov/25197887/>. Acesso em: 21 dez. 2026.
 
-### Menu, food composition and space weather
+</details>
+
+<details>
+<summary><strong>Menu, food composition and space weather</strong></summary>
 
 NATIONAL AERONAUTICS AND SPACE ADMINISTRATION. **Artemis II: what’s on the menu?** Washington, DC: NASA, 3 mar. 2026. Disponível em: <https://www.nasa.gov/missions/artemis/artemis-2/artemis-ii-whats-on-the-menu/>. Acesso em: 21 dez. 2026.
 
@@ -281,7 +297,10 @@ UNITED STATES. Department of Agriculture. Agricultural Research Service. **FoodD
 
 UNIVERSIDADE ESTADUAL DE CAMPINAS. Núcleo de Estudos e Pesquisas em Alimentação. **Tabela brasileira de composição de alimentos**: TACO. 4. ed. rev. e ampl. Campinas: NEPA-UNICAMP, 2011. Disponível em: <https://nepa.unicamp.br/wp-content/uploads/sites/27/2023/10/taco_4_edicao_ampliada_e_revisada.pdf>. Acesso em: 21 dez. 2026.
 
-### Mission analogs, menu context and interface design
+</details>
+
+<details>
+<summary><strong>Mission analogs, menu context and interface design</strong></summary>
 
 EUROPEAN SPACE AGENCY. **Mission to Mars via Antarctica**. [S. l.]: ESA, 21 dez. 2005. Disponível em: <https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/Research/Mission_to_Mars_via_Antarctica>. Acesso em: 21 dez. 2026.
 
@@ -296,6 +315,8 @@ TOPCODER. **NASA ISS FIT**. [S. l.]: Topcoder, [s. d.]. Disponível em: <https:/
 WORLD WIDE WEB CONSORTIUM. **Understanding success criterion 2.5.5**: target size (Level AAA). WCAG 2.1. [S. l.]: W3C, [s. d.]. Disponível em: <https://www.w3.org/WAI/WCAG21/Understanding/target-size.html>. Acesso em: 21 dez. 2026.
 
 **Additional reading listed in the submission** · [What are NASA’s Artemis II astronauts eating? 58 tortillas, 43 cups of coffee and a lot of hot sauce](https://www.scientificamerican.com/article/what-are-nasas-artemis-ii-astronauts-eating-58-tortillas-43-cups-of-coffee/) (*Scientific American*). The NASA menu infographic above is the primary source for the counts.
+
+</details>
 
 ## Team
 
