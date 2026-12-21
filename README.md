@@ -14,7 +14,7 @@
 
 > This student project uses simulated crew records. It is neither a medical device nor an official NASA product. Use fictional records only.
 
-[Use of AI](#use-of-ai) · [NASA API](#nasa-api) · [Try the example](#how-to-try-it) · [Score calculation](#how-the-score-works) · [Reproducibility](#reproducibility-and-limitations) · [Screenshots](#screenshots) · [References](#references)
+[Use of AI](#use-of-ai) · [NASA API](#nasa-api) · [Try the example](#how-to-try-it) · [Score calculation](#how-the-score-works) · [Reproducibility](#reproducibility-and-limitations) · [Screenshots](#screenshots) · [References](#references) · [Technology Stack](#technology-stack) · [Team](#team)
 
 ## Use of AI
 
@@ -148,6 +148,18 @@ The [record builder](app.js#L711-L738) and [CSV conversion](app.js#L766-L773) ex
 | **HTML5** | [index.html](index.html) | Launch screen, navigation and application shell |
 | **CSS3** | [app.css](app.css) | Responsive layout, typography, color and motion |
 | **JavaScript** | [app.js](app.js) | Check-ins, scoring, SVG charts, inventory, local storage and exports |
+
+| Technology / Resource | Purpose |
+| --- | --- |
+| **Three.js** | Renders the 3D crew profile. |
+| **SVG** | Draws the readiness gauge, trend charts and food supply forecasts. |
+| **NASA DONKI API** | Retrieves solar flare and solar particle event data for mission records. |
+| **USDA FoodData Central** | Supplies nutrient estimates for 37 of the 38 initial menu items. |
+| **TACO** | Provides Brazilian food composition data for baked pão de queijo. |
+| **Local Storage** | Saves crew profiles, check-ins and inventory in the browser. |
+| **CSV / JSON** | Exports tabular and structured records for analysis in other tools. |
+| **Figma** | Supports interface design and prototyping. |
+| **GitHub Pages** | Hosts and deploys the public demo. |
 
 ## Architecture
 
