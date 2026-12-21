@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="636" viewBox="0 0 1000 636" role="img" aria-labelledby="title desc">
+<title id="title">Day 41 • Crew Readiness Score</title><desc id="desc">Eight equally weighted scores yield 81.9468, rounded to 82. The separate Mind signal is Act.</desc>
+<rect width="1000" height="636" rx="20" fill="#0b1021"/>
+<g font-family="Arial, sans-serif">
+<text x="40" y="42" font-size="17" font-weight="700" text-anchor="start" fill="#77e5cd">NBE    /    DAY 41     •     ALEX VANCE</text>
+<text x="40" y="88" font-size="36" font-weight="700" text-anchor="start" fill="#f2f6ff">Crew Readiness Score</text>
+<text x="954" y="77" font-size="42" font-weight="700" text-anchor="end" fill="#77e5cd">82 / 100</text>
+<rect x="40" y="115" width="920.000" height="1" rx="5" fill="#37435f"/>
+<text x="40" y="151" font-size="16" font-weight="700" text-anchor="start" fill="#adbad3">COMPONENT</text>
+<text x="310" y="151" font-size="16" font-weight="700" text-anchor="start" fill="#adbad3">SCORE  /  100</text>
+<text x="955" y="151" font-size="16" font-weight="700" text-anchor="end" fill="#adbad3">POINTS  /  12.5</text>
+<text x="40" y="191" font-size="20" font-weight="400" text-anchor="start" fill="#f2f6ff">Energy balance</text>
+<rect x="310" y="176" width="402.000" height="15" rx="5" fill="#222d48"/>
+<rect x="310" y="176" width="394.689" height="15" rx="5" fill="#75dcca"/>
+<text x="795" y="191" font-size="19" font-weight="400" text-anchor="end" fill="#eef2ff">98.18</text>
+<text x="955" y="191" font-size="19" font-weight="700" text-anchor="end" fill="#eef2ff">12.273</text>
+<text x="40" y="234" font-size="20" font-weight="400" text-anchor="start" fill="#f2f6ff">Protein</text>
+<rect x="310" y="219" width="402.000" height="15" rx="5" fill="#222d48"/>
+<rect x="310" y="219" width="351.321" height="15" rx="5" fill="#75dcca"/>
+<text x="795" y="234" font-size="19" font-weight="400" text-anchor="end" fill="#eef2ff">87.39</text>
+<text x="955" y="234" font-size="19" font-weight="700" text-anchor="end" fill="#eef2ff">10.924</text>
+<text x="40" y="277" font-size="20" font-weight="400" text-anchor="start" fill="#f2f6ff">Bone nutrients</text>
+<rect x="310" y="262" width="402.000" height="15" rx="5" fill="#222d48"/>
+<rect x="310" y="262" width="402.000" height="15" rx="5" fill="#75dcca"/>
+<text x="795" y="277" font-size="19" font-weight="400" text-anchor="end" fill="#eef2ff">100.00</text>
+<text x="955" y="277" font-size="19" font-weight="700" text-anchor="end" fill="#eef2ff">12.500</text>
+<text x="40" y="320" font-size="20" font-weight="400" text-anchor="start" fill="#f2f6ff">Hydration</text>
+<rect x="310" y="305" width="402.000" height="15" rx="5" fill="#222d48"/>
+<rect x="310" y="305" width="402.000" height="15" rx="5" fill="#75dcca"/>
+<text x="795" y="320" font-size="19" font-weight="400" text-anchor="end" fill="#eef2ff">100.00</text>
+<text x="955" y="320" font-size="19" font-weight="700" text-anchor="end" fill="#eef2ff">12.500</text>
+<text x="40" y="363" font-size="20" font-weight="400" text-anchor="start" fill="#f2f6ff">Exercise adherence</text>
+<rect x="310" y="348" width="402.000" height="15" rx="5" fill="#222d48"/>
+<rect x="310" y="348" width="402.000" height="15" rx="5" fill="#75dcca"/>
+<text x="795" y="363" font-size="19" font-weight="400" text-anchor="end" fill="#eef2ff">100.00</text>
+<text x="955" y="363" font-size="19" font-weight="700" text-anchor="end" fill="#eef2ff">12.500</text>
+<text x="40" y="406" font-size="20" font-weight="400" text-anchor="start" fill="#f2f6ff">Sleep</text>
+<rect x="310" y="391" width="402.000" height="15" rx="5" fill="#222d48"/>
+<rect x="310" y="391" width="301.500" height="15" rx="5" fill="#75dcca"/>
+<text x="795" y="406" font-size="19" font-weight="400" text-anchor="end" fill="#eef2ff">75.00</text>
+<text x="955" y="406" font-size="19" font-weight="700" text-anchor="end" fill="#eef2ff">9.375</text>
+<text x="40" y="449" font-size="20" font-weight="400" text-anchor="start" fill="#f2f6ff">Mood &amp; appetite</text>
+<rect x="310" y="434" width="402.000" height="15" rx="5" fill="#222d48"/>
+<rect x="310" y="434" width="140.700" height="15" rx="5" fill="#ff965a"/>
+<text x="795" y="449" font-size="19" font-weight="400" text-anchor="end" fill="#eef2ff">35.00</text>
+<text x="955" y="449" font-size="19" font-weight="700" text-anchor="end" fill="#eef2ff">4.375</text>
+<text x="40" y="492" font-size="20" font-weight="400" text-anchor="start" fill="#f2f6ff">Perceived fatigue</text>
+<rect x="310" y="477" width="402.000" height="15" rx="5" fill="#222d48"/>
+<rect x="310" y="477" width="241.200" height="15" rx="5" fill="#75dcca"/>
+<text x="795" y="492" font-size="19" font-weight="400" text-anchor="end" fill="#eef2ff">60.00</text>
+<text x="955" y="492" font-size="19" font-weight="700" text-anchor="end" fill="#eef2ff">7.500</text>
+<rect x="25" y="523" width="950.000" height="88" rx="12" fill="#171f38"/>
+<text x="44" y="558" font-size="22" font-weight="700" text-anchor="start" fill="#77e5cd">Weighted mean   81.9468   →   82   /   OK</text>
+<text x="44" y="588" font-size="19" font-weight="400" text-anchor="start" fill="#ffad78">Mind   /   ACT     •     Low appetite and menu fatigue trigger a separate alert.</text>
+</g></svg>
