@@ -25,6 +25,8 @@ The second sample profile, **Cmdr. Maya Reyes**, uses `222`. The demo supports u
 
 ## What it does
 
+The [Astrofeed submission](https://www.spaceappschallenge.org/2026/find-a-team/astrofeed/?tab=project) asks how a crew can act when a reply from Earth takes time. NBE starts with a decision the crew can make today — what to eat next. One check-in feeds two workflows. The astronaut sees a score and suggested actions on board. Ground Control reviews the same records across the crew and plans supplies.
+
 ### Crew · From a daily entry to a decision
 
 A two-minute check-in records meals, fluids, exercise, sleep, mood, appetite and perceived fatigue on the Samn–Perelli scale. The body check adds resting heart rate, symptoms and warning signs. Crew members can see how each component affects their score and compare the last seven days.
@@ -42,6 +44,8 @@ The ground team can review the crew together, inspect signals for each person an
 **Why does Alex see 82 and still get an alert?** The dashboard averages eight measures. Risk Radar counts specific warning signs independently. On Day 41, Alex reports low appetite and menu fatigue. Those two observations trigger **Mind → Act** even though the overall score falls in the **OK** band.
 
 [![Day 41 breakdown. Energy 98.18, protein 87.39, bone nutrients 100, hydration 100, exercise 100, sleep 75, mood and appetite 35, fatigue 60. The result rounds to 82.](assets/diagrams/readiness.svg)](assets/diagrams/readiness.svg)
+
+The project submission describes the eight-component weighted average. The chart reproduces the **sample Day 41 record** using the application’s default settings. It shows simulated data, separate from the published ISS observations discussed below.
 
 ### From a check-in to 82
 
@@ -88,6 +92,15 @@ The inputs below come from the initial **Dr. Alex Vance → Day 41** record. Rat
 [Component rules](app.js#L512-L543) · [Weighted mean](app.js#L544-L550) · [Food inventory model](app.js#L931) · [Scientific references](#references)
 
 The score, weights, cutoffs and alert logic are Team NBE’s prototype design choices. The cited studies provide context for individual measures. They do not validate the combined score or establish it as a NASA standard.
+
+### How the team checked the rules
+
+The team compared scenarios from the literature with the behavior of the prototype. These checks test whether a rule responds in the intended direction. They cannot establish how accurately it predicts an individual astronaut’s outcome.
+
+| Published observation | What NBE checks | Limit of the comparison |
+| --- | --- | --- |
+| [Zwart et al. (2014)](https://pubmed.ncbi.nlm.nih.gov/25197887/) examined energy intake and body mass in 25 ISS crew members. | [Body Mass](app.js#L566-L573) averages the daily energy balance over available records in the last seven days. Sustained intake at 80% of target corresponds to the default 20% deficit threshold for **Act**. | The signal tracks intake relative to a target. It does not estimate kilograms lost. |
+| [Smith et al. (2012)](https://pubmed.ncbi.nlm.nih.gov/22549960/) studied bone outcomes alongside resistance exercise and nutrition. | [Bone](app.js#L558-L566) checks resistance work and the calcium, vitamin D and protein entries. A missed session plus a nutrient flag triggers **Act**. Either alone triggers **Watch**. | The dashboard has no bone density measurement. |
 
 ## Screenshots
 
@@ -150,6 +163,15 @@ Expand a group for individual animations. The still images open separately for c
 
 ## Architecture
 
+| Step | Data flow in the prototype |
+| --- | --- |
+| [Meal entry](app.js#L161-L263) | The initial menu has 38 items. USDA records supply 37 nutrient estimates. TACO supplies the baked pão de queijo entry. The app scales the values to the displayed serving. |
+| [Shared inventory](app.js#L931) | Remaining stock equals the last count plus deliveries and signed adjustments, minus logged servings. The default planning horizon includes a 14-day margin. |
+| [Daily record](app.js#L711-L766) | Each export uses a crew code and mission day. It includes the inputs, readiness result, six signals, space weather and a supply snapshot. Crew codes can still identify people within a small group. |
+| [Ground Link](app.js#L2179) | The demo simulates delayed messages. The crew can review proposed changes on board. No remote flight operations center receives the data. |
+
+The submission also proposes a use on Earth. An isolated Antarctic station could use the same inventory forecast to plan meals until resupply. [ESA’s Concordia station](https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/Research/Mission_to_Mars_via_Antarctica) illustrates the setting. This is a proposed use case, not a field deployment.
+
 The application runs in the browser. Each check-in updates the local roster and shared inventory. The dashboard and Ground Control read from that browser’s records. To move records between devices, export them from Ground Link. Demo PINs only separate views. Anyone with access to browser storage can inspect the records.
 
 The 3D profile loads Three.js r128 from a CDN. The app requests space-weather events from NASA DONKI and labels cached data when the live service is unavailable. Menu nutrient values are bundled with the application.
@@ -172,7 +194,7 @@ The 3D profile loads Three.js r128 from a CDN. The app requests space-weather ev
 
 ## References
 
-Selected sources from **About → References**, organized by subject in ABNT style. Article entries include DOIs and link to PubMed or the publisher. NASA report links open technical records or full texts.
+Sources from the Astrofeed submission and **About → References**, grouped by subject in ABNT style. The team used the mission literature to select measures, food databases to estimate nutrients and design references to build the interface. Article entries include DOIs and link to PubMed or the publisher. NASA report links open technical records or full texts. The original submission described a single HTML file. The editable version now separates HTML, CSS and JavaScript.
 
 ### Mission requirements and operations
 
@@ -186,15 +208,27 @@ NATIONAL AERONAUTICS AND SPACE ADMINISTRATION. **NASA spaceflight human system s
 
 SMITH, Scott M.; ZWART, Sara Rathman. **Nutritional requirements for exploration missions up to 365 days**. Rev. 1. Houston: NASA Johnson Space Center, 2020. JSC-67378. Disponível em: <https://ntrs.nasa.gov/api/citations/20205008306/downloads/JSC67378%20Expl%20Nutr%20Reqs%20042020.pdf>. Acesso em: 21 dez. 2026.
 
+### NASA standards and technical briefs
+
+NATIONAL AERONAUTICS AND SPACE ADMINISTRATION. **7.0 Habitability functions**. In: NASA. **NASA-STD-3001**. Washington, DC: NASA, 2026. v. 2, seção 7. Disponível em: <https://www.nasa.gov/reference/7-0-habit-ability-functions-vol-2/>. Acesso em: 21 dez. 2026.
+
+NATIONAL AERONAUTICS AND SPACE ADMINISTRATION. **Design for ionizing radiation protection**. Rev. G. Washington, DC: NASA, 2025. OCHMO-TB-020. Disponível em: <https://www.nasa.gov/wp-content/uploads/2023/12/ochmo-tb-020-radiation-protection.pdf>. Acesso em: 21 dez. 2026.
+
+NATIONAL AERONAUTICS AND SPACE ADMINISTRATION. **Food and nutrition**. Rev. E. Washington, DC: NASA, 2025. OCHMO-TB-013. Disponível em: <https://www.nasa.gov/wp-content/uploads/2023/12/ochmo-tb-013-food-and-nutrition.pdf>. Acesso em: 21 dez. 2026.
+
 ### Spaceflight research and flight data
 
 BARGER, Laura K. et al. Prevalence of sleep deficiency and use of hypnotic drugs in astronauts before, during, and after spaceflight: an observational study. **The Lancet Neurology**, [S. l.], v. 13, n. 9, p. 904–912, 2014. DOI: 10.1016/S1474-4422(14)70122-X. Disponível em: <https://pubmed.ncbi.nlm.nih.gov/25127232/>. Acesso em: 21 dez. 2026.
 
 CRUCIAN, Brian et al. Incidence of clinical symptoms during long-duration orbital spaceflight. **International Journal of General Medicine**, [S. l.], v. 9, p. 383–391, 2016. DOI: 10.2147/IJGM.S114188. Disponível em: <https://doi.org/10.2147/IJGM.S114188>. Acesso em: 21 dez. 2026.
 
+NATIONAL AERONAUTICS AND SPACE ADMINISTRATION. **Unveiling astronaut health**: explore the latest Space Omics and Medical Atlas (SOMA) package in Nature Press. Washington, DC: NASA, [2024]. Disponível em: <https://www.nasa.gov/osdr-latest-news-soma-publications/>. Acesso em: 21 dez. 2026.
+
 SANDERS, Lauren M. et al. Inspiration4 data access through the NASA Open Science Data Repository. **npj Microgravity**, [S. l.], v. 10, n. 1, art. 56, 2024. DOI: 10.1038/s41526-024-00393-5. Disponível em: <https://doi.org/10.1038/s41526-024-00393-5>. Acesso em: 21 dez. 2026.
 
 SMITH, Scott M. et al. Benefits for bone from resistance exercise and nutrition in long-duration spaceflight: evidence from biochemistry and densitometry. **Journal of Bone and Mineral Research**, [S. l.], v. 27, n. 9, p. 1896–1906, 2012. DOI: 10.1002/jbmr.1647. Disponível em: <https://pubmed.ncbi.nlm.nih.gov/22549960/>. Acesso em: 21 dez. 2026.
+
+SMITH, S. M. et al. **Bone metabolism on ISS missions**. [S. l.]: NASA, 2014. Disponível em: <https://ntrs.nasa.gov/citations/20140013483>. Acesso em: 21 dez. 2026.
 
 SMITH, S. M.; HEER, M. A.; ZWART, S. R. **Nutritional status assessment (SMO 016E)**. [S. l.]: NASA, 2014. Disponível em: <https://ntrs.nasa.gov/citations/20140013313>. Acesso em: 21 dez. 2026.
 
@@ -211,6 +245,22 @@ NATIONAL AERONAUTICS AND SPACE ADMINISTRATION. Community Coordinated Modeling Ce
 UNITED STATES. Department of Agriculture. Agricultural Research Service. **FoodData Central**. [S. l.]: USDA, 2019. Disponível em: <https://fdc.nal.usda.gov/>. Acesso em: 21 dez. 2026.
 
 UNIVERSIDADE ESTADUAL DE CAMPINAS. Núcleo de Estudos e Pesquisas em Alimentação. **Tabela brasileira de composição de alimentos**: TACO. 4. ed. rev. e ampl. Campinas: NEPA-UNICAMP, 2011. Disponível em: <https://nepa.unicamp.br/wp-content/uploads/sites/27/2023/10/taco_4_edicao_ampliada_e_revisada.pdf>. Acesso em: 21 dez. 2026.
+
+### Mission analogs, menu context and interface design
+
+EUROPEAN SPACE AGENCY. **Mission to Mars via Antarctica**. [S. l.]: ESA, 21 dez. 2005. Disponível em: <https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/Research/Mission_to_Mars_via_Antarctica>. Acesso em: 21 dez. 2026.
+
+GOOGLE. **Archivo**. Google Fonts. [S. l.]: Google, [s. d.]. Disponível em: <https://fonts.google.com/specimen/Archivo>. Acesso em: 21 dez. 2026.
+
+NATIONAL AERONAUTICS AND SPACE ADMINISTRATION. **Artemis II crew menu**. Houston: NASA Johnson Space Center, 2026. Infográfico NP-2026-01-001-JSC. Disponível em: <https://www.nasa.gov/wp-content/uploads/2026/03/np-2026-01-001-jsc-artemis-ii-crew-menu-infographic-3-06-26.pdf>. Acesso em: 21 dez. 2026.
+
+NATIONAL AERONAUTICS AND SPACE ADMINISTRATION. **Typography**. NASA Web Design System. [S. l.]: NASA, [s. d.]. Disponível em: <https://nasa.github.io/nasawds-site/components/typography/>. Acesso em: 21 dez. 2026.
+
+TOPCODER. **NASA ISS FIT**. [S. l.]: Topcoder, [s. d.]. Disponível em: <https://www.topcoder.com/case-studies/nasa-iss-fit>. Acesso em: 21 dez. 2026.
+
+WORLD WIDE WEB CONSORTIUM. **Understanding success criterion 2.5.5**: target size (Level AAA). WCAG 2.1. [S. l.]: W3C, [s. d.]. Disponível em: <https://www.w3.org/WAI/WCAG21/Understanding/target-size.html>. Acesso em: 21 dez. 2026.
+
+**Additional reading listed in the submission** · [What are NASA’s Artemis II astronauts eating? 58 tortillas, 43 cups of coffee and a lot of hot sauce](https://www.scientificamerican.com/article/what-are-nasas-artemis-ii-astronauts-eating-58-tortillas-43-cups-of-coffee/) (*Scientific American*). The NASA menu infographic above is the primary source for the counts.
 
 ## Use of AI
 
