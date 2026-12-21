@@ -18,7 +18,7 @@
 
 ## Use of AI
 
-We selected the indicators, designed the screens in Figma and wrote the demo script. Claude helped implement and debug the application and test calculations. ChatGPT and [Codex](https://github.com/codex) helped organize research, translate and review text, and prepare the documentation. Codex also helped separate the styles and JavaScript from the HTML, animate the banner and capture the walkthroughs. We used generative AI for the logo and ElevenLabs for narration.
+We selected the indicators, designed the screens in Figma and wrote the demo script. Claude helped implement and debug the application and test calculations. ChatGPT and Codex helped organize research, translate and review text, and prepare the documentation. Codex also helped separate the styles and JavaScript from the HTML, animate the banner and capture the walkthroughs. We used generative AI for the logo and ElevenLabs for narration.
 
 **At runtime**, the browser calculates readiness and selects suggestions using [explicit JavaScript rules](app.js#L496-L667). No AI model evaluates the crew or receives check-ins.
 
