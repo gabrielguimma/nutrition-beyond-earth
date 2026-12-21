@@ -127,7 +127,7 @@ Open **About → References** for the full bibliography. NASA-STD-3001 and JSC-6
 We designed the screens in Figma, wrote the demo script and used generative AI for the NBE logo. The application calculates scores and selects actions through JavaScript rules in `NBE_CONFIG` and related functions. No AI model evaluates crew members at runtime.
 
 - **Claude (Anthropic)** helped implement and debug the application and test screens and calculations.
-- **ChatGPT and [Codex](https://github.com/codex) (OpenAI)** helped organize research, review the wording and MIT notice, separate CSS and JavaScript from HTML, and revise this README. Codex also helped animate the banner and record the crew and ground walkthroughs.
+- **ChatGPT and [Codex](https://github.com/codex) (OpenAI)** helped organize research and revise this README. Codex also helped animate the banner and record the crew and ground walkthroughs.
 - **ElevenLabs** generated the voice-over from our script.
 
 ## Team
@@ -135,8 +135,6 @@ We designed the screens in Figma, wrote the demo script and used generative AI f
 **Gabriel Guimarães · Daniel Marcos · Lucas Pires**
 
 We are three Nutrition undergraduates from Brazil with complementary backgrounds in Physical Education, Systems Analysis and Development, and Information Technology Management.
-
-**AI co-authors credited in the commit history** · Claude (Anthropic) and Codex (OpenAI)
 
 ## Authorship and license
 
