@@ -320,6 +320,8 @@ WORLD WIDE WEB CONSORTIUM. **Understanding success criterion 2.5.5**: target siz
 
 ## Team
 
+Gabriel, Daniel and Lucas worked together to define the nutritional criteria, develop the nutrition calculations and organize the nutrient data used in the prototype.
+
 Gabriel and Daniel worked together on both the front end and the application logic. In this prototype, both run in the browser.
 
 | Team member | Academic background | Contributions |
