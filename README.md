@@ -1,137 +1,142 @@
 # NBE — Nutrition Beyond Earth
 
 <p align="center">
-  <img src="assets/NBE-Orbita.gif" alt="NBE — Nutrition Beyond Earth" width="100%">
+  <img src="assets/NBE-Orbita.gif" alt="Nutrition Beyond Earth orbital mission banner" width="100%">
 </p>
 
-**How can a crew spot a nutrition gap before the next meal?** NBE turns a two-minute daily check-in into a readiness score, six risk signals and practical options based on the food still on board. Ground Control gives the flight surgeon a view of the whole crew.
+**What can a readiness score of 82 hide?** In the sample mission, Alex Vance scores 82 out of 100. His overall status is **OK**, yet low appetite and menu fatigue trigger an **Act** signal. NBE lets a crew member trace that signal to the daily check-in and consider a change for the next meal. Ground Control can see whether the food on board will support those choices.
 
-[Watch the 30-second demo](https://youtu.be/nSZbeIifT_A) · [Try it locally](#how-to-try-it) · [Explore the screens](#screenshots)
-
-**NASA Space Apps Challenge 2026** · *Create Health Monitoring Software for Astronauts on Space Missions*
-
+**NASA Space Apps Challenge 2026** · *Create Health Monitoring Software for Astronauts on Space Missions*  
 **Team NBE** · Gabriel Guimarães · Daniel Marcos · Lucas Pires
 
-> This prototype uses sample data. It is neither a medical device nor an official NASA product. The flight surgeon remains responsible for clinical decisions.
+[Launch the demo](https://gabrielguimma.github.io/nutrition-beyond-earth/) · [Watch the 30-second video](https://youtu.be/nSZbeIifT_A) · [Try the example](#how-to-try-it) · [Explore the screens](#screenshots) · [Use of AI](#use-of-ai)
+
+> This educational prototype uses sample data. It is neither a medical device nor an official NASA product. Clinical decisions remain with the flight surgeon. Use fictional records only.
+
+## How to try it
+
+1. [Open NBE](https://gabrielguimma.github.io/nutrition-beyond-earth/) and press **Space** or tap the launch screen.
+2. Choose **Dr. Alex Vance** and enter `111`. On a fresh demo, the mission is on Day 42. The dashboard shows Day 41, the latest completed check-in.
+3. Compare **Why this score** with **Risk Radar**. Select the **Mind** signal to open **Act Now** and see the suggested change.
+4. Sign out and open **Ground Control** without a PIN. Choose **Food Stores** to inspect the supply forecast or **Ground Link** to export records.
+
+The second sample profile, **Cmdr. Maya Reyes**, uses `222`. The demo supports up to six crew seats. **Test → Skip a day** and **Skip 7 days** advance the mission clock. **About → Reset demo data** restores the sample mission and clears local changes.
 
 ## What it does
-- **Two-minute check-in:** meals from the NASA Artemis II crew menu (nutrients from USDA FoodData Central and TACO), fluids, exercise, sleep, mood, fatigue (Samn-Perelli) and a body check (resting heart rate, symptoms, warning signs).
-- **Crew Readiness Score (0–100):** transparent, weighted rules based on NASA-STD-3001 and JSC-67378.
-- **Risk Radar:** six risk signals (bone, body mass, hydration, mind, immune, heart) with OK / Watch / Act states. Risk signals, never diagnosis.
-- **Act Now:** a concrete on-board action for every signal.
-- **Ground Link:** structured daily records (CSV / JSON) tagged with NASA DONKI space-weather events; messages from Houston.
-- **Ground Control:** whole-crew overview for the flight surgeon and ground team.
-- **Food Stores:** ship-wide inventory that counts itself down from the check-ins, with days of supply and resupply planning.
-- **Checked against NASA flight data:** the rules are compared with published ISS results (Zwart et al. 2014; Smith et al. 2012).
+
+### Crew · From a daily entry to a decision
+
+A two-minute check-in records meals, fluids, exercise, sleep, mood, appetite and perceived fatigue on the Samn–Perelli scale. The body check adds resting heart rate, symptoms and warning signs. Crew members can see how each component affects their score and compare the last seven days.
+
+[![Alex’s dashboard shows 82, Risk Radar flags appetite, and Act Now offers a response](assets/tours/crew.gif)](assets/tours/crew.gif)
+
+### Ground Control · From crew records to supply planning
+
+The ground team can review the crew together, inspect signals for each person and plan resupply. Each logged portion reduces shared inventory. **Food Stores** projects how long supplies will last. **Ground Link** exports daily records as CSV or JSON, with space-weather context and simulated messages from Houston.
+
+[![Ground Control moves from the crew overview to the food supply forecast and record export](assets/tours/ground.gif)](assets/tours/ground.gif)
+
+## How the score works
+
+| Output | Calculation | What to look for |
+| --- | --- | --- |
+| Crew Readiness | A rounded, weighted mean of up to eight component scores on a 0–100 scale. The default weights are equal. | Open **Why this score** to inspect each contribution. |
+| Risk Radar | Separate rules evaluate bone, body mass, hydration, mind, immune and heart signals. Each receives **OK**, **Watch** or **Act**. | A single signal can require attention even when the overall score is high. |
+| Act Now | Rules connect flagged signals and supply constraints to suggested actions. | Check which observation triggered each suggestion. |
+
+The eight components are energy balance, protein, bone nutrients, hydration, exercise adherence, sleep, mood and appetite combined, and perceived fatigue. When a component is skipped, such as unrated fatigue, the remaining weights are normalized. The example above illustrates why the dashboard shows both the aggregate and individual signals.
+
+Inspect the [configuration](app.js#L64), [component calculations](app.js#L512), [score](app.js#L544), [signal rules](app.js#L556) and [inventory model](app.js#L931). The weights and thresholds are prototype design choices. Clinical validation remains outside the scope of this demo.
 
 ## Screenshots
 
-Dashboard
+Expand a group for individual animations. The still images open separately for closer inspection.
 
-<p align="center">
-  <img src="assets/screenshots/dashboard.gif" alt="NBE Dashboard" width="100%">
-</p>
+<details>
+<summary><strong>01 · Crew profile and daily check-in</strong></summary>
 
-Profile Panel
+### Profile panel
 
-<p align="center">
-  <img src="assets/screenshots/nbe-profile-panel.gif" alt="NBE Profile Panel" width="70%">
-</p>
+<img src="assets/screenshots/nbe-profile-panel.gif" alt="Crew member profile and 3D body view" width="70%">
 
-Daily Check-in
+### Daily check-in
 
-<p align="center">
-  <img src="assets/screenshots/check-in.gif" alt="NBE Daily Check-in" width="100%">
-</p>
+[![Daily check-in with meal selection and intake tracking](assets/screenshots/check-in.gif)](assets/screenshots/03-check-in.png)
 
-Risk Radar
+</details>
 
-<p align="center">
-  <img src="assets/screenshots/risk-radar.gif" alt="NBE Risk Radar" width="100%">
-</p>
+<details>
+<summary><strong>02 · Dashboard, Risk Radar and Act Now</strong></summary>
 
-Act Now
+### Dashboard
 
-<p align="center">   <img src="assets/screenshots/act-now.gif" alt="NBE Act Now" width="100%"> </p>
+[![Readiness breakdown and seven-day trend](assets/screenshots/dashboard.gif)](assets/screenshots/01-dashboard.png)
 
-Ground Link
+### Risk Radar
 
-<p align="center">
-  <img src="assets/screenshots/ground-link.gif" alt="NBE Ground Link" width="100%">
-</p>
+[![Six signals ordered by urgency](assets/screenshots/risk-radar.gif)](assets/screenshots/02-risk-radar.png)
 
-Ground Control
+### Act Now
 
-<p align="center">
-  <img src="assets/screenshots/ground-control.gif" alt="NBE Ground Control" width="100%">
-</p>
+[![Actions grouped by signal and food availability](assets/screenshots/act-now.gif)](assets/screenshots/04-act-now.png)
 
-Food Stores
+</details>
 
-<p align="center">
-  <img src="assets/screenshots/food-stores.gif" alt="NBE Food Stores" width="100%">
-</p>
+<details>
+<summary><strong>03 · Ground Control, Food Stores and Ground Link</strong></summary>
 
-## Technology Stack
+### Ground Control
 
-### Core Technologies
-- HTML5
-- CSS3
-- JavaScript
+[![Crew overview with individual status cards](assets/screenshots/ground-control.gif)](assets/screenshots/06-ground-control.png)
 
-### Libraries, APIs and data
-- Three.js
-- NASA DONKI API
-- USDA FoodData Central and TACO nutrient data (bundled)
+### Food Stores
 
-### Data Management
-- Browser LocalStorage
-- CSV and JSON data export
+[![Inventory forecast and resupply planning](assets/screenshots/food-stores.gif)](assets/screenshots/07-food-stores.png)
 
-### Development Tools
-- Git and GitHub
-- Figma
-- Claude (Anthropic) — AI-assisted development and code debugging
-- ChatGPT and Codex (OpenAI) — documentation, animation and code organization
-- Visual Studio Code
+### Ground Link
 
-## How to try it
-1. [Download the project](https://github.com/gabrielguimma/nutrition-beyond-earth/archive/refs/heads/main.zip), extract it and open `index.html` in your browser.
-2. Press **Space** (or tap) on the launch screen.
-3. Sign in with a demo PIN: seat 1 → `111`, seat 2 → `222` … seat 6 → `666`. **Ground Control** (seat 7) opens without a PIN.
-4. Use **Test → Skip a day / Skip 7 days** to move the mission clock forward. **Reset demo data** (About) restores Day 42.
+[![Mission records, messages and data export](assets/screenshots/ground-link.gif)](assets/screenshots/05-ground-link.png)
 
-Data stays in your browser (localStorage). The PINs are a privacy screen for the demo, not real security.
+</details>
+
+## Technology stack
+
+| Language | Source | Responsibility |
+| --- | --- | --- |
+| **HTML5** | [index.html](index.html) | Launch screen, navigation and application shell |
+| **CSS3** | [app.css](app.css) | Responsive layout, typography, color and motion |
+| **JavaScript** | [app.js](app.js) | Check-ins, scoring, SVG charts, inventory, local storage and exports |
 
 ## Architecture
 
-Open `index.html` directly in a browser. It loads the layout from `app.css` and the application logic from `app.js`. No build step or server is required. The app draws charts with SVG and saves demo records in the browser. The 3D profile loads Three.js r128 from a CDN, and space weather uses a cached sample if NASA DONKI is unavailable.
+The application runs in the browser. Each check-in updates the local roster and shared inventory. The dashboard and Ground Control read from that browser’s records. To move records between devices, export them from Ground Link. Demo PINs only separate views. Anyone with access to browser storage can inspect the records.
+
+The 3D profile loads Three.js r128 from a CDN. The app requests space-weather events from NASA DONKI and labels cached data when the live service is unavailable. Menu nutrient values are bundled with the application.
+
+### Two builds
+
+- **Editable project** — [Download the repository](https://github.com/gabrielguimma/nutrition-beyond-earth/archive/refs/heads/main.zip), extract it and open `index.html` beside `app.css` and `app.js`. No build step or local server is required.
+- **Single-file demo** — [index-protected.html](index-protected.html) packages the styles and JavaScript together. Packing offers no security. The [original single-file source](https://github.com/gabrielguimma/nutrition-beyond-earth/blob/f6f783ae6f3b9818683fe2d4d2063e75f4e23dba/index.html) is preserved in the project history.
+
+## Sources
+
+Open **About → References** for the full bibliography. NASA-STD-3001 and JSC-67378 informed the project. The team compared the prototype rules with published ISS findings by Zwart et al. (2014) and Smith et al. (2012). The menu draws on Artemis II food selections, with nutrient values from USDA FoodData Central and TACO.
 
 ## Use of AI
 
-The team designed the screens in Figma, used generative AI to create the NBE logo and wrote the demo script. The app calculates readiness and risk signals from the rules in `NBE_CONFIG`. Each rule lists its source. No AI model scores crew members or recommends actions at runtime.
+We designed the screens in Figma, wrote the demo script and used generative AI for the NBE logo. The application calculates scores and selects actions through JavaScript rules in `NBE_CONFIG` and related functions. No AI model evaluates crew members at runtime.
 
-- **Claude (Anthropic)** helped the team implement and debug the application and test screens and calculations.
-- **ChatGPT and Codex (OpenAI)** helped organize the research, review the wording, revise this README and check its MIT licensing notice. We also used them to animate the banner, capture the demo screens and separate the CSS and JavaScript from the HTML.
-- **ElevenLabs** generated the voice-over from the team's script.
-
-## Sources
-All references (NASA standards, NASA technical reports, USDA, TACO, analog studies) are listed with links in the app's **About → References** page.
+- **Claude (Anthropic)** helped implement and debug the application and test screens and calculations.
+- **ChatGPT and [Codex](https://github.com/codex) (OpenAI)** helped organize research, review the wording and MIT notice, separate CSS and JavaScript from HTML, and revise this README. Codex also helped animate the banner and record the crew and ground walkthroughs.
+- **ElevenLabs** generated the voice-over from our script.
 
 ## Team
+
 **Gabriel Guimarães · Daniel Marcos · Lucas Pires**
 
-Three Nutrition undergraduates from Brazil, bringing together complementary backgrounds in Physical Education, Systems Analysis and Development, and Information Technology Management.
+We are three Nutrition undergraduates from Brazil with complementary backgrounds in Physical Education, Systems Analysis and Development, and Information Technology Management.
 
-**Co-authors**
-
-- Claude (Anthropic)
-- Codex (OpenAI)
-
-## Two builds
-
-- **Editable project** — Keep [index.html](index.html), [app.css](app.css) and [app.js](app.js) together. The [original single-file version](https://github.com/gabrielguimma/nutrition-beyond-earth/blob/f6f783ae6f3b9818683fe2d4d2063e75f4e23dba/index.html) is also available.
-- **Single-file demo** — [index-protected.html](index-protected.html) bundles the styles and packed JavaScript in one file. Packing makes the code harder to read but provides no security.
+**AI co-authors credited in the commit history** · Claude (Anthropic) and Codex (OpenAI)
 
 ## Authorship and license
 
