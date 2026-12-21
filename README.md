@@ -320,9 +320,9 @@ WORLD WIDE WEB CONSORTIUM. **Understanding success criterion 2.5.5**: target siz
 
 ## Team
 
-**Gabriel Guimarães · Daniel Marcos · Lucas Pires**
-
-We are three Nutrition undergraduates from Brazil with complementary backgrounds in Physical Education, Systems Analysis and Development, and Information Technology Management.
+- **Gabriel Guimarães** is studying Nutrition and Information Technology Management (GTI).
+- **Lucas Pires** is studying Nutrition.
+- **Daniel Marcos** holds a degree in Physical Education and is studying Nutrition and Systems Analysis and Development (ADS).
 
 ## Authorship and license
 
