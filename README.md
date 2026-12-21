@@ -4,15 +4,35 @@
   <img src="assets/NBE-Orbita.gif" alt="Nutrition Beyond Earth orbital mission banner" width="100%">
 </p>
 
-**What can a readiness score of 82 hide?** In the sample mission, Alex Vance scores 82 out of 100. His overall status is **OK**, yet low appetite and menu fatigue trigger an **Act** signal. NBE lets a crew member trace that signal to the daily check-in and consider a change for the next meal. Ground Control can see whether the food on board will support those choices.
+**Nutrition Beyond Earth (NBE)** is a browser-based prototype built by three Nutrition undergraduates for the **2026 NASA Space Apps Challenge**. How can a crew spot a nutrition problem and choose a response while waiting for a reply from Earth?
 
-**NASA Space Apps Challenge 2026** · *Create Health Monitoring Software for Astronauts on Space Missions*  
-**Team NBE** · Gabriel Guimarães · Daniel Marcos · Lucas Pires
+[Launch the demo](https://gabrielguimma.github.io/nutrition-beyond-earth/) · [Watch the 30-second video](https://youtu.be/nSZbeIifT_A) · [Astrofeed submission](https://www.spaceappschallenge.org/2026/find-a-team/astrofeed/?tab=project)
 
-[Astrofeed · NASA Space Apps](https://www.spaceappschallenge.org/2026/find-a-team/astrofeed/?tab=project) · [Score calculation](#how-the-score-works) · [References](#references)  
-[Launch the demo](https://gabrielguimma.github.io/nutrition-beyond-earth/) · [Watch the 30-second video](https://youtu.be/nSZbeIifT_A) · [Try the example](#how-to-try-it) · [Explore the screens](#screenshots) · [Use of AI](#use-of-ai)
+**Team NBE** · Gabriel Guimarães · Daniel Marcos · Lucas Pires  
+**Challenge** · *Create Health Monitoring Software for Astronauts on Space Missions*  
+**Built with** · HTML5, CSS3, JavaScript, SVG, Three.js and NASA DONKI
 
-> This educational prototype uses sample data. It is neither a medical device nor an official NASA product. Clinical decisions remain with the flight surgeon. Use fictional records only.
+> This student project uses simulated crew records. It is neither a medical device nor an official NASA product. Use fictional records only.
+
+[Use of AI](#use-of-ai) · [NASA API](#nasa-api) · [Try the example](#how-to-try-it) · [Score calculation](#how-the-score-works) · [Reproducibility](#reproducibility-and-limitations) · [Screenshots](#screenshots) · [References](#references)
+
+## Use of AI
+
+We selected the indicators, designed the screens in Figma and wrote the demo script. Claude helped implement and debug the application and test calculations. ChatGPT and [Codex](https://github.com/codex) helped organize research, translate and review text, and prepare the documentation. Codex also helped separate the styles and JavaScript from the HTML, animate the banner and capture the walkthroughs. We used generative AI for the logo and ElevenLabs for narration.
+
+**At runtime**, the browser calculates readiness and selects suggestions using [explicit JavaScript rules](app.js#L496-L667). No AI model evaluates the crew or receives check-ins.
+
+## NASA API
+
+The [DONKI integration](app.js#L690-L708) requests solar flares (`FLR`) and solar energetic particle events (`SEP`) by date. The request contains a date range and an API key. Crew records stay in the browser unless a user exports or shares them.
+
+If the request fails, NBE loads illustrative events and labels them as a cached sample. Check `space_weather.source` in JSON or `space_weather_source` in CSV before analyzing an export. Space weather adds context and has no weight in the readiness score.
+
+## Case study
+
+**What can a score of 82 hide?** In the sample mission, Alex Vance’s overall status is **OK**. Low appetite and menu fatigue still trigger **Mind → Act**. The interface shows the two observations behind that alert and offers a food choice for the next meal. Ground Control can check whether the shared inventory supports that choice.
+
+The design keeps three outputs separate. The **score** summarizes the day, **Risk Radar** surfaces individual concerns, and **Act Now** turns a flagged concern into a task. A reviewer can trace the same case from the dashboard to the exported record.
 
 ## How to try it
 
@@ -25,11 +45,9 @@ The second sample profile, **Cmdr. Maya Reyes**, uses `222`. The demo supports u
 
 ## What it does
 
-The [Astrofeed submission](https://www.spaceappschallenge.org/2026/find-a-team/astrofeed/?tab=project) asks how a crew can act when a reply from Earth takes time. NBE starts with a decision the crew can make today — what to eat next. One check-in feeds two workflows. The astronaut sees a score and suggested actions on board. Ground Control reviews the same records across the crew and plans supplies.
-
 ### Crew · From a daily entry to a decision
 
-A two-minute check-in records meals, fluids, exercise, sleep, mood, appetite and perceived fatigue on the Samn–Perelli scale. The body check adds resting heart rate, symptoms and warning signs. Crew members can see how each component affects their score and compare the last seven days.
+A daily check-in records meals, fluids, exercise, sleep, mood, appetite and perceived fatigue on the Samn–Perelli scale. The body check adds resting heart rate, symptoms and warning signs. Crew members can see how each component affects their score and compare the last seven days.
 
 [![Alex’s dashboard shows 82, Risk Radar flags appetite, and Act Now offers a response](assets/tours/crew.gif)](assets/tours/crew.gif)
 
@@ -40,8 +58,6 @@ The ground team can review the crew together, inspect signals for each person an
 [![Ground Control moves from the crew overview to the food supply forecast and record export](assets/tours/ground.gif)](assets/tours/ground.gif)
 
 ## How the score works
-
-**Why does Alex see 82 and still get an alert?** The dashboard averages eight measures. Risk Radar counts specific warning signs independently. On Day 41, Alex reports low appetite and menu fatigue. Those two observations trigger **Mind → Act** even though the overall score falls in the **OK** band.
 
 [![Day 41 breakdown. Energy 98.18, protein 87.39, bone nutrients 100, hydration 100, exercise 100, sleep 75, mood and appetite 35, fatigue 60. The result rounds to 82.](assets/diagrams/readiness.svg)](assets/diagrams/readiness.svg)
 
@@ -102,6 +118,53 @@ The team compared scenarios from the literature with the behavior of the prototy
 | [Zwart et al. (2014)](https://pubmed.ncbi.nlm.nih.gov/25197887/) examined energy intake and body mass in 25 ISS crew members. | [Body Mass](app.js#L566-L573) averages the daily energy balance over available records in the last seven days. Sustained intake at 80% of target corresponds to the default 20% deficit threshold for **Act**. | The signal tracks intake relative to a target. It does not estimate kilograms lost. |
 | [Smith et al. (2012)](https://pubmed.ncbi.nlm.nih.gov/22549960/) studied bone outcomes alongside resistance exercise and nutrition. | [Bone](app.js#L558-L566) checks resistance work and the calcium, vitamin D and protein entries. A missed session plus a nutrient flag triggers **Act**. Either alone triggers **Watch**. | The dashboard has no bone density measurement. |
 
+## Reproducibility and limitations
+
+**Check the exported data.** Start with a fresh demo, sign in as Alex and open **Ground Link**. Export CSV and JSON. Find the row with `mission_day = 41` in Alex’s records and compare it with the dashboard.
+
+| What to verify | CSV column | JSON field | Expected value |
+| --- | --- | --- | --- |
+| Daily score | `readiness_score` | `readiness_score` | 82 |
+| Mind signal | `signal_mind` | `signals.mind` | Act |
+| Logged sleep | `sleep_h` | `sleep_h` | 6 |
+| Menu fatigue | `menu_fatigue` | `menu_fatigue` | true |
+
+The [record builder](app.js#L711-L738) and [CSV conversion](app.js#L766-L773) expose the same observations in different formats. The weather fields may vary with the date and network availability.
+
+**What the example establishes.** The case demonstrates how the default rules transform a simulated record into a score and a separate alert. The literature comparisons use published group results. These comparisons cannot establish predictive accuracy for individual astronauts or a clinical benefit. The two-minute check-in is a design goal. Measuring completion time would require a user study.
+
+**What to evaluate next.** Compare alerts across plausible weight and threshold settings, then test whether users can explain a flagged signal and find an available alternative meal. Record task time, errors and missed alerts separately.
+
+## Technology stack
+
+| Language | Source | Responsibility |
+| --- | --- | --- |
+| **HTML5** | [index.html](index.html) | Launch screen, navigation and application shell |
+| **CSS3** | [app.css](app.css) | Responsive layout, typography, color and motion |
+| **JavaScript** | [app.js](app.js) | Check-ins, scoring, SVG charts, inventory, local storage and exports |
+
+## Architecture
+
+| Step | Data flow in the prototype |
+| --- | --- |
+| [Meal entry](app.js#L161-L263) | The initial menu has 38 items. USDA records supply 37 nutrient estimates. TACO supplies the baked pão de queijo entry. The app scales the values to the displayed serving. |
+| [Shared inventory](app.js#L931) | Remaining stock equals the last count plus deliveries and signed adjustments, minus logged servings. The default planning horizon includes a 14-day margin. |
+| [Daily record](app.js#L711-L766) | Each export uses a crew code and mission day. It includes the inputs, readiness result, six signals, space weather and a supply snapshot. Crew codes can still identify people within a small group. |
+| [Ground Link](app.js#L2179) | The demo simulates delayed messages. The crew can review proposed changes on board. No remote flight operations center receives the data. |
+
+The submission also proposes a use on Earth. An isolated Antarctic station could use the same inventory forecast to plan meals until resupply. [ESA’s Concordia station](https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/Research/Mission_to_Mars_via_Antarctica) illustrates the setting. This is a proposed use case, not a field deployment.
+
+The application runs in the browser. Each check-in updates the local roster and shared inventory. The dashboard and Ground Control read from that browser’s records. To move records between devices, export them from Ground Link. Demo PINs only separate views. Anyone with access to browser storage can inspect the records.
+
+The 3D profile loads Three.js r128 from a CDN. Menu nutrient values are bundled with the application.
+
+### Two builds
+
+The original submission described a single HTML file. The editable version now separates HTML, CSS and JavaScript.
+
+- **Editable project** — [Download the repository](https://github.com/gabrielguimma/nutrition-beyond-earth/archive/refs/heads/main.zip), extract it and open `index.html` beside `app.css` and `app.js`. No build step or local server is required.
+- **Single-file demo** — [index-protected.html](index-protected.html) packages the styles and JavaScript together. Packing offers no security. The [original single-file source](https://github.com/gabrielguimma/nutrition-beyond-earth/blob/f6f783ae6f3b9818683fe2d4d2063e75f4e23dba/index.html) is preserved in the project history.
+
 ## Screenshots
 
 Expand a group for individual animations. The still images open separately for closer inspection.
@@ -153,34 +216,6 @@ Expand a group for individual animations. The still images open separately for c
 
 </details>
 
-## Technology stack
-
-| Language | Source | Responsibility |
-| --- | --- | --- |
-| **HTML5** | [index.html](index.html) | Launch screen, navigation and application shell |
-| **CSS3** | [app.css](app.css) | Responsive layout, typography, color and motion |
-| **JavaScript** | [app.js](app.js) | Check-ins, scoring, SVG charts, inventory, local storage and exports |
-
-## Architecture
-
-| Step | Data flow in the prototype |
-| --- | --- |
-| [Meal entry](app.js#L161-L263) | The initial menu has 38 items. USDA records supply 37 nutrient estimates. TACO supplies the baked pão de queijo entry. The app scales the values to the displayed serving. |
-| [Shared inventory](app.js#L931) | Remaining stock equals the last count plus deliveries and signed adjustments, minus logged servings. The default planning horizon includes a 14-day margin. |
-| [Daily record](app.js#L711-L766) | Each export uses a crew code and mission day. It includes the inputs, readiness result, six signals, space weather and a supply snapshot. Crew codes can still identify people within a small group. |
-| [Ground Link](app.js#L2179) | The demo simulates delayed messages. The crew can review proposed changes on board. No remote flight operations center receives the data. |
-
-The submission also proposes a use on Earth. An isolated Antarctic station could use the same inventory forecast to plan meals until resupply. [ESA’s Concordia station](https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/Research/Mission_to_Mars_via_Antarctica) illustrates the setting. This is a proposed use case, not a field deployment.
-
-The application runs in the browser. Each check-in updates the local roster and shared inventory. The dashboard and Ground Control read from that browser’s records. To move records between devices, export them from Ground Link. Demo PINs only separate views. Anyone with access to browser storage can inspect the records.
-
-The 3D profile loads Three.js r128 from a CDN. The app requests space-weather events from NASA DONKI and labels cached data when the live service is unavailable. Menu nutrient values are bundled with the application.
-
-### Two builds
-
-- **Editable project** — [Download the repository](https://github.com/gabrielguimma/nutrition-beyond-earth/archive/refs/heads/main.zip), extract it and open `index.html` beside `app.css` and `app.js`. No build step or local server is required.
-- **Single-file demo** — [index-protected.html](index-protected.html) packages the styles and JavaScript together. Packing offers no security. The [original single-file source](https://github.com/gabrielguimma/nutrition-beyond-earth/blob/f6f783ae6f3b9818683fe2d4d2063e75f4e23dba/index.html) is preserved in the project history.
-
 ## Sources
 
 [Astrofeed project submission](https://www.spaceappschallenge.org/2026/find-a-team/astrofeed/?tab=project) · [Application bibliography](app.js#L2375-L2400) · [Scoring implementation](app.js#L496-L550)
@@ -194,7 +229,7 @@ The 3D profile loads Three.js r128 from a CDN. The app requests space-weather ev
 
 ## References
 
-Sources from the Astrofeed submission and **About → References**, grouped by subject in ABNT style. The team used the mission literature to select measures, food databases to estimate nutrients and design references to build the interface. Article entries include DOIs and link to PubMed or the publisher. NASA report links open technical records or full texts. The original submission described a single HTML file. The editable version now separates HTML, CSS and JavaScript.
+Sources from the Astrofeed submission and **About → References**, grouped by subject in ABNT style. The team used the mission literature to select measures, food databases to estimate nutrients and design references to build the interface. Article entries include DOIs and link to PubMed or the publisher. NASA report links open technical records or full texts.
 
 ### Mission requirements and operations
 
@@ -261,14 +296,6 @@ TOPCODER. **NASA ISS FIT**. [S. l.]: Topcoder, [s. d.]. Disponível em: <https:/
 WORLD WIDE WEB CONSORTIUM. **Understanding success criterion 2.5.5**: target size (Level AAA). WCAG 2.1. [S. l.]: W3C, [s. d.]. Disponível em: <https://www.w3.org/WAI/WCAG21/Understanding/target-size.html>. Acesso em: 21 dez. 2026.
 
 **Additional reading listed in the submission** · [What are NASA’s Artemis II astronauts eating? 58 tortillas, 43 cups of coffee and a lot of hot sauce](https://www.scientificamerican.com/article/what-are-nasas-artemis-ii-astronauts-eating-58-tortillas-43-cups-of-coffee/) (*Scientific American*). The NASA menu infographic above is the primary source for the counts.
-
-## Use of AI
-
-We designed the screens in Figma, wrote the demo script and used generative AI for the NBE logo. The application calculates scores and selects actions through JavaScript rules in `NBE_CONFIG` and related functions. No AI model evaluates crew members at runtime.
-
-- **Claude (Anthropic)** helped implement and debug the application and test screens and calculations.
-- **ChatGPT and [Codex](https://github.com/codex) (OpenAI)** helped organize research and revise this README. Codex also helped animate the banner and record the crew and ground walkthroughs.
-- **ElevenLabs** generated the voice-over from our script.
 
 ## Team
 
